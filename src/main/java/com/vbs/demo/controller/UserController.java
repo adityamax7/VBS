@@ -9,7 +9,6 @@ import com.vbs.demo.models.User;
 import com.vbs.demo.repositories.HistoryRepo;
 import com.vbs.demo.repositories.TransactionRepo;
 import com.vbs.demo.repositories.UserRepo;
-import org.hibernate.sql.Update;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.*;
@@ -86,7 +85,7 @@ public class UserController {
     public String add(@RequestBody User user,@PathVariable int adminId) {
 
         History h1 = new History();
-        h1.setDescriptiion("Admin "+adminId+" Created User "+user.getUsername());
+        h1.setDescription("Admin "+adminId+" Created User "+user.getUsername());
         historyRepo.save(h1);
 
 
@@ -130,12 +129,12 @@ public class UserController {
                 .orElseThrow(()->new RuntimeException("Not Found"));
         if(user.getBalance()>0)
         {
-            return "Balance Should be zeor";
+            return "Balance Should be zero";
         }
         userRepo.delete(user);
 
         History h1 = new History();
-        h1.setDescriptiion("Admin "+ adminId+" Deleted User "+user.getUsername());
+        h1.setDescription("Admin "+ adminId+" Deleted User "+user.getUsername());
 
         historyRepo.save(h1);
 

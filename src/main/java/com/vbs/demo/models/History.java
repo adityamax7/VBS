@@ -16,7 +16,7 @@ public class History {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     int id;
     @Column(nullable = false)
-    String descriptiion;
+    String description;
     @CreationTimestamp
     @Column(nullable = false,updatable = false)
     LocalDateTime date;
